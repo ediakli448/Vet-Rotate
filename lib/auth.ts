@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { db } from "./db";
+import { db, ensureInit } from "./db";
 import type { User } from "./types";
 
 const COOKIE = "vr_session";
@@ -8,7 +8,9 @@ export async function getCurrentUser(): Promise<User | null> {
   const jar = await cookies();
   const id = jar.get(COOKIE)?.value;
   if (!id) return null;
-  const row = db().prepare("SELECT id, username, role, name FROM users WHERE id=?").get(Number(id)) as User | undefined;
+  await ensureInit();
+  const r = await db().execute({ sql: "SELECT id, username, role, name FROM users WHERE id=?", args: [Number(id)] });
+  const row = r.rows[0] as unknown as User | undefined;
   return row ?? null;
 }
 
@@ -22,7 +24,11 @@ export async function clearSession() {
   jar.delete(COOKIE);
 }
 
-export function login(username: string, password: string): User | null {
-  const row = db().prepare("SELECT id, username, role, name FROM users WHERE username=? AND password=?").get(username, password) as User | undefined;
-  return row ?? null;
+export async function login(username: string, password: string): Promise<User | null> {
+  await ensureInit();
+  const r = await db().execute({
+    sql: "SELECT id, username, role, name FROM users WHERE username=? AND password=?",
+    args: [username, password],
+  });
+  return (r.rows[0] as unknown as User) ?? null;
 }

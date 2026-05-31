@@ -7,10 +7,9 @@ import { validateAll } from "@/lib/validate";
 export async function GET() {
   const user = await getCurrentUser();
   if (!user || user.role !== "admin") return NextResponse.json({ error: "לא מורשה" }, { status: 401 });
-  const students = allStudents();
-  const prefs = allPreferences();
-  const schedule = allSchedule();
-  const shifts = allShifts();
+  const [students, prefs, schedule, shifts, pub] = await Promise.all([
+    allStudents(), allPreferences(), allSchedule(), allShifts(), getSetting("published"),
+  ]);
   const violations = validateAll(schedule, shifts, prefs);
   return NextResponse.json({
     students,
@@ -18,6 +17,6 @@ export async function GET() {
     schedule,
     shifts,
     violations,
-    published: getSetting("published") === "1",
+    published: pub === "1",
   });
 }
