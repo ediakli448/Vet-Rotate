@@ -1,0 +1,54 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  direction: rtl;
+  background: #f4f5f7;
+  color: #1a1a1a;
+}
+a { color: #1a5fb4; }
+button {
+  cursor: pointer;
+  padding: 8px 14px;
+  border: 1px solid #888;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 14px;
+}
+button.primary { background: #1a5fb4; color: #fff; border-color: #1a5fb4; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+input, select {
+  padding: 7px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.container { max-width: 1280px; margin: 0 auto; padding: 16px; }
+.card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+header.topbar { background: #1f2937; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+header.topbar a { color: #cbd5e1; margin-inline-start: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; }
+th, td { border: 1px solid #ccc; padding: 4px 6px; text-align: center; white-space: nowrap; }
+th { background: #eef1f5; position: sticky; top: 0; }
+.scroll-x { overflow-x: auto; }
+.cell { min-width: 90px; cursor: pointer; }
+.viol-capacity { background: #ffd6d6 !important; }
+.viol-constraint { background: #ffe9b3 !important; outline: 2px solid #e0a000; }
+.viol-consecutive { background: #ffc9e0 !important; }
+.viol-equine { background: #d9c2ff !important; }
+.viol-prereq { background: #ffb3b3 !important; }
+.viol-count { color: #b00; }
+.vacation { background: #d7f0d7; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 12px; background: #e5e7eb; font-size: 12px; margin: 2px; }
+.stat { display: inline-block; min-width: 150px; padding: 10px; margin: 6px; border: 1px solid #ddd; border-radius: 8px; background: #fff; }
+.stat .num { font-size: 22px; font-weight: bold; }
+.over { color: #b00; }
+.under { color: #c47f00; }
+.ok { color: #1a7f37; }
+.login-wrap { max-width: 360px; margin: 80px auto; }
+.muted { color: #666; font-size: 13px; }
+label { font-size: 13px; display: block; margin-bottom: 4px; }
+.field { margin-bottom: 12px; }
+.legend span { margin-inline-start: 12px; font-size: 12px; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-inline-end: 4px; vertical-align: middle; }
